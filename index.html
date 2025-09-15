@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="DevOps Lab — simple project landing page" />
+  <title>DevOps Lab</title>
+
+  <!-- Minimal, modern styling -->
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#4f46e5;
+      --glass: rgba(255,255,255,0.03);
+      --max-width:1000px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071025 0%, #081226 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 16px;
+      display:flex;
+      justify-content:center;
+    }
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background:linear-gradient(135deg, var(--accent), #06b6d4);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:white;
+      box-shadow:0 6px 18px rgba(79,70,229,0.12);
+    }
+    h1{margin:0;font-size:1.25rem}
+    p.lead{margin:0;color:var(--muted);font-size:0.95rem}
+
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      margin-left:14px;
+      font-size:0.95rem;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:22px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:18px;
+      align-items:start;
+      margin-bottom:18px;
+    }
+    .hero h2{margin-top:0}
+    .actions{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+    }
+    .btn{
+      background:var(--accent);
+      color:white;
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      text-decoration:none;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    .sidebar .meta{
+      font-size:0.85rem;
+      color:var(--muted);
+      margin-bottom:12px;
+    }
+    .features{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+    .feature{
+      background:var(--glass);
+      border-radius:10px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    pre{
+      background:#050617;
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:0.92rem;
+      color:#cfe9ff;
+      line-height:1.45;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:0.85rem;
+      text-align:center;
+    }
+
+    @media (max-width:880px){
+      .hero{grid-template-columns: 1fr}
+      header{flex-direction:column;align-items:flex-start;gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">DL</div>
+        <div>
+          <h1>DevOps Lab</h1>
+          <p class="lead">A minimal project scaffold — ready for Git and CI/CD.</p>
+        </div>
+      </div>
+
+      <nav>
+        <!-- Replace with your repo or pages -->
+        <a href="#" id="open-github" target="_blank" rel="noopener">Open on GitHub</a>
+        <a href="#" id="docs">Docs</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <section class="hero">
+        <div>
+          <h2>Project overview</h2>
+          <p class="lead">This repository contains a basic static site and a sample pipeline. Use it as a starting point for infrastructure experiments, CI/CD demos, or documentation.</p>
+
+          <div class="actions">
+            <a class="btn" href="#" id="clone-https">Clone (HTTPS)</a>
+            <a class="btn secondary" href="#" id="clone-ssh">Clone (SSH)</a>
+          </div>
+
+          <div class="features" style="margin-top:18px">
+            <div class="feature">
+              <strong>Simple scaffold</strong>
+              <div class="muted">index.html, assets, and a README to begin.</div>
+            </div>
+            <div class="feature">
+              <strong>CI-ready</strong>
+              <div class="muted">Add GitHub Actions or any pipeline.</div>
+            </div>
+            <div class="feature">
+              <strong>Documentation</strong>
+              <div class="muted">Add docs/ for operational runbooks and playbooks.</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:18px">Quick commands</h3>
+          <pre><code>
+# initialize (if not done)
+git init
+git add .
+git commit -m "Initial commit"
+
+# link and push
+git remote add origin https://github.com/USERNAME/REPO.git
+git branch -M main
+git push -u origin main
+          </code></pre>
+        </div>
+
+        <aside class="sidebar card" style="height:fit-content">
+          <div class="meta">Repository</div>
+          <div><strong id="repo-name">HammadAkhtar18/DevOps-Lab</strong></div>
+          <div style="margin-top:8px;color:var(--muted)">Last update: <span id="last-updated">—</span></div>
+
+          <h4 style="margin-top:12px">Sample file</h4>
+          <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;&lt;body&gt;Hello DevOps Lab&lt;/body&gt;&lt;/html&gt;</code></pre>
+        </aside>
+      </section>
+
+      <section style="margin-top:18px">
+        <h3>Notes</h3>
+        <p class="lead" style="color:var(--muted);margin-top:6px">
+          Replace repository placeholders with your real GitHub repo URL. If you intend to use SSH, ensure your SSH keys are configured on GitHub before using the SSH clone command.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; <span id="year"></span> DevOps Lab — generated template.
+    </footer>
+  </div>
+
+  <script>
+    // Small client-side helpers — modify values here.
+    const repo = 'HammadAkhtar18/DevOps-Lab'; // ← change to your repo
+    const httpsUrl = `https://github.com/${repo}.git`;
+    const sshUrl = `git@github.com:${repo}.git`;
+
+    document.getElementById('repo-name').textContent = repo;
+    document.getElementById('open-github').href = `https://github.com/${repo}`;
+    document.getElementById('clone-https').href = `#`; // leave '#' so user can copy from UI
+    document.getElementById('clone-ssh').href = `#`;
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('last-updated').textContent = new Date().toLocaleDateString();
+
+    // Optional: copy URLs to clipboard on click
+    document.getElementById('clone-https').addEventListener('click', (e)=>{
+      e.preventDefault();
+      navigator.clipboard?.writeText(httpsUrl).then(()=> alert('HTTPS clone URL copied to clipboard'));
+    });
+    document.getElementById('clone-ssh').addEventListener('click', (e)=>{
+      e.preventDefault();
+      navigator.clipboard?.writeText(sshUrl).then(()=> alert('SSH clone URL copied to clipboard'));
+    });
+  </script>
+</body>
+</html>
